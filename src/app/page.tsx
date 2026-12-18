@@ -1,6 +1,7 @@
 import Hero from "@/components/Hero";
 import Impact from "@/components/Impact";
 import Mission from "@/components/Mission";
+import Ceo from "@/components/Ceo";
 
 export default function Home() {
   return (
@@ -8,6 +9,7 @@ export default function Home() {
       <Hero />
       <Impact />
       <Mission />
+      <Ceo />
     </>
   );
 }
