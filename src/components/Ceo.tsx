@@ -24,7 +24,7 @@ export default function Ceo() {
 
         <div className="relative mx-auto aspect-[463/695] w-full max-w-[360px] overflow-hidden rounded-[20px]">
           <Image
-            src="/images/ceo.jpg"
+            src="/images/ceo.png"
             alt="The CEO of MYITRA"
             fill
             sizes="(min-width: 768px) 360px, 80vw"
