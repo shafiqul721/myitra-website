@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
-import { Poppins, Roboto } from "next/font/google";
+import { Outfit, Poppins, Roboto } from "next/font/google";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
 import "./globals.css";
 
 const poppins = Poppins({
@@ -12,6 +14,10 @@ const roboto = Roboto({
   subsets: ["latin"],
   variable: "--font-roboto",
 });
+const outfit = Outfit({
+  subsets: ["latin"],
+  variable: "--font-outfit",
+});
 
 export const metadata: Metadata = {
   title: "MYITRA | Empowering Women, One Box at a Time",
@@ -20,8 +26,12 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${poppins.variable} ${roboto.variable}`}>
-      <body>{children}</body>
+    <html lang="en" className={`${poppins.variable} ${roboto.variable} ${outfit.variable}`}>
+      <body className="flex min-h-screen flex-col">
+        <Navbar />
+        <div className="flex-1">{children}</div>
+        <Footer />
+      </body>
     </html>
   );
 }

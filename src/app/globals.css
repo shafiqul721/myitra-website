@@ -9,6 +9,7 @@
   --color-bark: #14120f;
   --font-heading: var(--font-poppins);
   --font-body: var(--font-roboto);
+  --font-nav: var(--font-outfit);
 }
 
 body {
