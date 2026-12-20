@@ -9,6 +9,7 @@ import Logo from "./Logo";
 const links = [
   { href: "/", label: "Home" },
   { href: "/about", label: "About Us" },
+  { href: "/why-choose-us", label: "Why Choose Us" },
   { href: "/stories", label: "Stories" },
   { href: "/catalog", label: "Catalog" },
   { href: "/contact", label: "Contact Us" },
@@ -36,14 +37,14 @@ export default function Navbar() {
 
       <div className="bg-cream/30">
         <div className="mx-auto flex max-w-7xl flex-col px-6 md:flex-row md:items-center md:justify-between">
-          <ul className={`${open ? "flex" : "hidden"} flex-col gap-2 py-3 md:flex md:flex-row md:gap-10`}>
+          <ul className={`${open ? "flex" : "hidden"} flex-col gap-2 py-3 md:flex md:flex-row md:gap-5 lg:gap-10`}>
             {links.map(({ href, label }) => {
               const active = href === "/" ? pathname === "/" : pathname.startsWith(href);
               return (
                 <li key={href}>
                   <Link
                     href={href}
-                    className={`text-xl underline-offset-8 hover:underline ${active ? "underline" : ""}`}
+                    className={`text-base underline-offset-8 lg:text-xl hover:underline ${active ? "underline" : ""}`}
                   >
                     {label}
                   </Link>
