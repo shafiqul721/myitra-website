@@ -1,17 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import {
-  ArrowRight,
-  HeartHandshake,
-  Leaf,
-  Megaphone,
-  Recycle,
-  Sprout,
-  TrendingUp,
-  Users,
-  type LucideIcon,
-} from "lucide-react";
+import { ArrowRight, Leaf, Recycle, Sprout, type LucideIcon } from "lucide-react";
+import ImpactTabs from "@/components/ImpactTabs";
 import Reveal from "@/components/Reveal";
 
 export const metadata: Metadata = {
@@ -28,27 +19,14 @@ const products: { title: string; icon: LucideIcon }[] = [
 
 const focusAreas = ["Hygiene", "Education", "Employment"];
 
-const impact: { title: string; icon: LucideIcon; text: string }[] = [
-  {
-    title: "Raise Awareness",
-    icon: Megaphone,
-    text: "Period poverty is not only about products — it is also about knowledge and breaking taboos. We actively run campaigns, workshops, and discussions to raise awareness about menstrual health. By bringing these conversations into schools, universities, and local communities, we aim to educate, reduce stigma, and inspire positive change in society.",
-  },
-  {
-    title: "Encourage Community Engagement",
-    icon: Users,
-    text: "Our work encourages people to come together for a common cause. Volunteers, donors, and partners join us in creating an ecosystem of support that amplifies our mission. This collective effort strengthens the community spirit and gives individuals an opportunity to directly contribute towards eliminating period poverty.",
-  },
-  {
-    title: "Support B40 Communities",
-    icon: HeartHandshake,
-    text: "At Myitra, we are dedicated to addressing the struggles of the B40 community in Malaysia, especially women who face barriers in accessing basic hygiene products. Through our Kotak Cantik boxes, we provide affordable and essential care items that reduce the financial burden on families and ensure that women can live with dignity and confidence.",
-  },
-  {
-    title: "Drive Long-Term Impact",
-    icon: TrendingUp,
-    text: "The impact of our work goes beyond immediate relief. By ensuring girls can stay in school, women can participate fully in society, and families can manage essential needs at lower costs, we are shaping a sustainable future. Moving forward, we aim to expand our reach, introduce eco-friendly hygiene solutions, and build partnerships that will multiply our positive impact across Malaysia.",
-  },
+const marqueeWords = [
+  "Eco-friendly",
+  "Biodegradable",
+  "Reusable",
+  "Bamboo",
+  "Dignity",
+  "B40 communities",
+  "Kotak Cantik",
 ];
 
 export default function WhyChooseUsPage() {
@@ -56,23 +34,24 @@ export default function WhyChooseUsPage() {
     <main>
       {/* Hero */}
       <section className="relative isolate overflow-hidden bg-forest">
-        <Image
-          src="/images/mission-bg.jpg"
-          alt=""
-          fill
-          priority
-          sizes="100vw"
-          className="-z-20 object-cover"
+        <Image src="/images/mission-bg.jpg" alt="" fill priority sizes="100vw" className="-z-20 object-cover" />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-br from-forest/90 via-forest/80 to-bark/90" />
+        <div
+          aria-hidden="true"
+          className="absolute -left-24 top-10 -z-10 h-72 w-72 animate-float rounded-full bg-leaf/25 blur-3xl"
         />
-        <div className="absolute inset-0 -z-10 bg-gradient-to-br from-forest/90 via-forest/80 to-bark/85" />
+        <div
+          aria-hidden="true"
+          className="absolute -right-16 bottom-0 -z-10 h-80 w-80 animate-float rounded-full bg-lime/20 blur-3xl [animation-delay:-3s]"
+        />
 
-        <div className="mx-auto grid max-w-7xl items-center gap-12 px-6 py-20 text-white md:py-28 lg:grid-cols-2">
+        <div className="mx-auto grid max-w-7xl items-center gap-12 px-6 py-20 text-white md:py-28 lg:grid-cols-[1.2fr_0.8fr]">
           <div>
             <p className="font-nav text-sm uppercase tracking-[0.3em] text-lime">Why Choose Us</p>
             <h1 className="mt-4 font-heading text-4xl font-bold leading-tight md:text-6xl">
-              Hygiene that cares for people and the planet.
+              Hygiene that cares for people and the <span className="text-lime">planet.</span>
             </h1>
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/85">
+            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-white/85">
               At Myitra, we are dedicated to providing eco-friendly hygiene products that promote
               sustainability and well-being. Our carefully curated selection includes
               biodegradable soaps, reusable sanitary pads, and bamboo toothbrushes. We believe in
@@ -80,94 +59,135 @@ export default function WhyChooseUsPage() {
               Myitra, you can make a difference with every purchase, contributing to a greener
               future for all. Join us in our mission towards a cleaner planet.
             </p>
+
+            <ul className="mt-8 grid gap-3 sm:grid-cols-3">
+              {products.map(({ title, icon: Icon }, i) => (
+                <li key={title}>
+                  <Reveal delay={i * 120} from="scale">
+                    <div className="flex h-full items-center gap-3 rounded-2xl border border-white/20 bg-white/10 p-4 backdrop-blur transition duration-300 hover:-translate-y-1 hover:bg-white/20">
+                      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-leaf">
+                        <Icon size={22} />
+                      </span>
+                      <span className="font-heading text-sm font-semibold leading-snug">{title}</span>
+                    </div>
+                  </Reveal>
+                </li>
+              ))}
+            </ul>
+
+            <div className="mt-8 flex flex-wrap gap-4">
+              <Link
+                href="/catalog"
+                className="inline-flex items-center gap-2 rounded-full bg-leaf px-8 py-3 font-medium transition hover:bg-lime hover:text-bark"
+              >
+                Shop Kotak Cantik <ArrowRight size={18} />
+              </Link>
+              <a
+                href="#impact"
+                className="rounded-full border border-white/70 px-8 py-3 font-medium transition hover:bg-white/10"
+              >
+                See our impact
+              </a>
+            </div>
           </div>
 
-          <ul className="grid gap-4">
-            {products.map(({ title, icon: Icon }, i) => (
-              <li key={title}>
-                <Reveal delay={i * 120}>
-                  <div className="flex items-center gap-5 rounded-2xl border border-white/20 bg-white/10 p-5 backdrop-blur transition duration-300 hover:-translate-y-1 hover:bg-white/15">
-                    <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-leaf text-white">
-                      <Icon size={28} />
-                    </span>
-                    <span className="font-heading text-xl font-semibold">{title}</span>
-                  </div>
-                </Reveal>
-              </li>
-            ))}
-          </ul>
+          <div className="mx-auto w-64 md:w-80">
+            <div className="rotate-3">
+              <div className="animate-float overflow-hidden rounded-3xl shadow-2xl shadow-black/40 ring-4 ring-cream/60">
+                <Image
+                  src="/images/kotak-cantik-box.png"
+                  alt="Kotak Cantik hygiene kit"
+                  width={324}
+                  height={426}
+                  priority
+                  className="h-auto w-full"
+                />
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
+      {/* Scrolling keywords */}
+      <div className="overflow-hidden bg-bark py-4 text-cream" aria-hidden="true">
+        <div className="flex w-max animate-marquee whitespace-nowrap">
+          {[...marqueeWords, ...marqueeWords].map((word, i) => (
+            <span key={i} className="flex items-center gap-10 pr-10 font-nav text-xl">
+              {word}
+              <Leaf size={18} className="text-lime" />
+            </span>
+          ))}
+        </div>
+      </div>
+
       {/* Who are we */}
       <section className="mx-auto max-w-7xl px-6 py-20 md:py-28">
-        <Reveal>
-          <div className="grid gap-10 rounded-3xl bg-white p-8 shadow-lg shadow-forest/10 md:grid-cols-[1fr_2fr] md:p-14">
-            <div>
-              <p className="font-nav text-sm uppercase tracking-[0.3em] text-leaf">About MYITRA</p>
-              <h2 className="mt-3 font-heading text-4xl font-bold text-forest">Who are We</h2>
+        <div className="grid items-center gap-12 lg:grid-cols-2">
+          <Reveal from="left">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-3xl shadow-xl shadow-forest/20">
+              <Image
+                src="/images/hero-bg.jpg"
+                alt=""
+                fill
+                sizes="(min-width: 1024px) 50vw, 100vw"
+                className="object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-bark/80 via-forest/30 to-transparent" />
+              <div className="absolute bottom-6 left-6 right-6 text-white">
+                <p className="font-nav text-sm uppercase tracking-[0.3em] text-lime">Social enterprise</p>
+                <p className="mt-2 font-heading text-2xl font-bold">Empowering B40 communities</p>
+              </div>
             </div>
-            <div>
-              <p className="text-xl leading-relaxed text-black/75">
-                MYITRA Social Enterprise is dedicated to empowering B40 communities by addressing
-                challenges in hygiene, education, and employment. Through sustainable,
-                community-driven initiatives like the Kotak Cantik, MYITRA strives to improve
-                living standards while promoting dignity, health, and opportunity for all.
-              </p>
-              <ul className="mt-6 flex flex-wrap gap-3">
-                {focusAreas.map((area) => (
-                  <li
-                    key={area}
-                    className="rounded-full bg-forest px-5 py-2 font-nav text-cream"
-                  >
-                    {area}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </Reveal>
+          </Reveal>
+
+          <Reveal from="right">
+            <p className="font-nav text-sm uppercase tracking-[0.3em] text-leaf">About MYITRA</p>
+            <h2 className="mt-3 font-heading text-4xl font-bold text-forest">Who are We</h2>
+            <p className="mt-6 text-xl leading-relaxed text-black/75">
+              MYITRA Social Enterprise is dedicated to empowering B40 communities by addressing
+              challenges in hygiene, education, and employment. Through sustainable,
+              community-driven initiatives like the Kotak Cantik, MYITRA strives to improve living
+              standards while promoting dignity, health, and opportunity for all.
+            </p>
+            <ul className="mt-8 flex flex-wrap gap-3">
+              {focusAreas.map((area) => (
+                <li
+                  key={area}
+                  className="rounded-full bg-forest px-6 py-2 font-nav text-cream transition hover:-translate-y-0.5 hover:bg-leaf"
+                >
+                  {area}
+                </li>
+              ))}
+            </ul>
+          </Reveal>
+        </div>
       </section>
 
       {/* Impact */}
-      <section className="mx-auto max-w-7xl px-6 pb-20 md:pb-28">
+      <section id="impact" className="mx-auto max-w-7xl scroll-mt-8 px-6 pb-20 md:pb-28">
         <Reveal className="text-center">
           <h2 className="font-heading text-4xl font-bold">Our Impact</h2>
           <p className="mx-auto mt-3 max-w-xl text-black/70">
             Four ways we create lasting change in our communities.
           </p>
         </Reveal>
-
-        <div className="mt-14 grid gap-6 md:grid-cols-2">
-          {impact.map(({ title, icon: Icon, text }, i) => (
-            <Reveal key={title} delay={(i % 2) * 150}>
-              <article className="relative h-full overflow-hidden rounded-3xl bg-white p-8 shadow-lg shadow-forest/10 transition duration-300 hover:-translate-y-1 hover:shadow-xl">
-                <span
-                  aria-hidden="true"
-                  className="absolute right-6 top-2 font-heading text-7xl font-bold text-forest/10"
-                >
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <span className="flex h-14 w-14 items-center justify-center rounded-full bg-forest text-cream">
-                  <Icon size={28} />
-                </span>
-                <h3 className="mt-6 font-heading text-2xl font-semibold text-forest">{title}</h3>
-                <p className="mt-3 leading-relaxed text-black/70">{text}</p>
-              </article>
-            </Reveal>
-          ))}
+        <div className="mt-12">
+          <Reveal>
+            <ImpactTabs />
+          </Reveal>
         </div>
       </section>
 
       {/* Call to action */}
       <section className="mx-auto max-w-6xl px-6 pb-20 md:pb-28">
-        <Reveal>
-          <div className="rounded-3xl bg-gradient-to-br from-forest to-bark px-8 py-14 text-center text-white md:px-16">
-            <h2 className="font-heading text-3xl font-bold md:text-4xl">Be part of the change</h2>
-            <p className="mx-auto mt-4 max-w-xl text-white/85">
+        <Reveal from="scale">
+          <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-forest to-bark px-8 py-14 text-center text-white md:px-16">
+            <div aria-hidden="true" className="absolute -right-10 -top-10 h-48 w-48 rounded-full bg-lime/20 blur-2xl" />
+            <h2 className="relative font-heading text-3xl font-bold md:text-4xl">Be part of the change</h2>
+            <p className="relative mx-auto mt-4 max-w-xl text-white/85">
               Shop Kotak Cantik, volunteer, or partner with us to end period poverty in Malaysia.
             </p>
-            <div className="mt-8 flex flex-wrap justify-center gap-4">
+            <div className="relative mt-8 flex flex-wrap justify-center gap-4">
               <Link
                 href="/catalog"
                 className="inline-flex items-center gap-2 rounded-full bg-cream px-8 py-3 font-medium text-bark transition hover:bg-white"
