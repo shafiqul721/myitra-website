@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { Menu, Search, ShoppingCart, User, X } from "lucide-react";
+import { useCart } from "@/lib/cart";
 import Logo from "./Logo";
 
 const links = [
@@ -18,6 +19,7 @@ const links = [
 export default function Navbar() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const { count } = useCart();
 
   return (
     <header className="bg-forest font-nav text-cream">
@@ -53,7 +55,14 @@ export default function Navbar() {
             })}
           </ul>
           <div className="flex items-center gap-5 py-3">
-            <Link href="/cart" aria-label="Cart"><ShoppingCart size={26} /></Link>
+            <Link href="/cart" aria-label={`Cart, ${count} item${count === 1 ? "" : "s"}`} className="relative">
+              <ShoppingCart size={26} />
+              {count > 0 && (
+                <span className="absolute -right-2 -top-2 flex h-5 min-w-5 items-center justify-center rounded-full bg-leaf px-1 text-xs font-bold text-white">
+                  {count}
+                </span>
+              )}
+            </Link>
             <Link href="/catalog" aria-label="Search"><Search size={26} /></Link>
             <Link href="/login" aria-label="Account"><User size={26} /></Link>
           </div>

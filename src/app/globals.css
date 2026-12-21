@@ -16,6 +16,8 @@
   --animate-float: float 6s ease-in-out infinite;
   --animate-marquee: marquee 40s linear infinite;
   --animate-fade-in: fade-in 0.5s ease-out;
+  --animate-fade-up: fade-in 0.8s ease-out both;
+  --animate-slow-zoom: slow-zoom 22s ease-in-out infinite alternate;
 
   @keyframes float {
     0%, 100% { transform: translateY(0); }
@@ -24,6 +26,10 @@
   @keyframes marquee {
     from { transform: translateX(0); }
     to { transform: translateX(-50%); }
+  }
+  @keyframes slow-zoom {
+    from { transform: scale(1.04); }
+    to { transform: scale(1.14); }
   }
   @keyframes fade-in {
     from { opacity: 0; transform: translateY(12px); }
@@ -43,5 +49,5 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .animate-float, .animate-marquee, .animate-fade-in { animation: none !important; }
+  .animate-float, .animate-marquee, .animate-fade-in, .animate-fade-up, .animate-slow-zoom { animation: none !important; }
 }

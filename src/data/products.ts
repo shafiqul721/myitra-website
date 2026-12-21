@@ -5,7 +5,6 @@ export type Product = {
   name: string;
   price: number; // in RM
   image: string;
-  gallery: string[];
   tagline: string;
   includes: string[];
   benefits: Benefit[];
@@ -17,7 +16,6 @@ export const products: Product[] = [
     name: "Kotak Cantik",
     price: 15,
     image: "/images/products/kotak-cantik.jpg",
-    gallery: ["/images/products/kotak-cantik.jpg", "/images/kotak-cantik-box.png"],
     tagline: "A personal hygiene kit for B40 women and families.",
     includes: ["Sanitary pads", "Hair shampoo", "Toothbrush", "Toothpaste", "Bar soap"],
     benefits: [

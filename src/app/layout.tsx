@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Outfit, Poppins, Roboto } from "next/font/google";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import ScrollEffects from "@/components/ScrollEffects";
 import "./globals.css";
 
 const poppins = Poppins({
@@ -28,6 +29,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={`${poppins.variable} ${roboto.variable} ${outfit.variable}`}>
       <body className="flex min-h-screen flex-col">
+        <ScrollEffects />
         <Navbar />
         <div className="flex-1">{children}</div>
         <Footer />
